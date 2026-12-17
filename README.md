@@ -63,7 +63,10 @@ RESEND_API_KEY=""
 4. Beside the `Forwarding` property, we should see an `ngrok` url like `https://4f70-219-74-105-56.ngrok-free.app`. Go to `https://<ngrok-url>/telegram?setWebhook=true` to set bot webhook url. (Note: During development, the `ngrok` url will change everything you expose your port, which means you will have to set the webhook again whenever you restart it)
 5. Message the bot or use any of its commands in Telegram to see it in action 
 6. When hosting, repeat step 4 to set the bot's webhook url in production. The `ngrok-url` will be replaced with our production backend url
-7. Note - To set/view/delete the web hook respectively: `https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<BACKEND_URL>/<API_ENDPOINT>`, `https://api.telegram.org/bot<BOT_TOKEN>/getWebhookInfo`, `https://api.telegram.org/bot<BOT_TOKEN>/deleteWebhook`
+7. **Note** - To manage the webhook, use the following endpoints:
+   - **Set:** `https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<BACKEND_URL>/<API_ENDPOINT>`
+   - **View:** `https://api.telegram.org/bot<BOT_TOKEN>/getWebhookInfo`
+   - **Delete:** `https://api.telegram.org/bot<BOT_TOKEN>/deleteWebhook?drop_pending_updates=true`
 
 ## Deployment
 1. If you have not set up the deployment projects, head over to Vercel and create 2 repository on your own (1 for the frontend, another for the backend)
